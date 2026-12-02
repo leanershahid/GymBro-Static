@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* GymBro brand tokens (same values as the app's src/theme.colors.json). */
+@theme {
+  --color-bg: #0A0F0A;
+  --color-bg-2: #111511;
+  --color-panel: #151915;
+  --color-line: #242B24;
+  --color-sub: #AAB2AA;
+  --color-faint: #6B726B;
+  --color-brand: #7ED321;
+  --color-gold: #FFC107;
+  --color-err: #EF4444;
+
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-bg text-white font-sans antialiased overflow-x-hidden;
+  }
+  section[id], div[id] { scroll-margin-top: 72px; }
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: -0.5px;
+}
+
+@utility grad-text {
+  background-image: linear-gradient(90deg, var(--color-brand), var(--color-gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.08em;
+}
+
+@utility bg-grad {
+  background-image: linear-gradient(90deg, var(--color-brand), var(--color-gold));
+}
+
+@utility eyebrow {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-brand);
+  margin-bottom: 14px;
+}
+
+/* Scroll-in animation driven by the Reveal component. */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+details summary::-webkit-details-marker { display: none; }
