@@ -1,7 +1,7 @@
-import { useState } from 'react';
 import { heroProof, stats } from '../content.js';
+import HeroPhone from './HeroPhone.jsx';
 import { Container, btnPrimary, btnGhost } from './ui.jsx';
-import { Check, FaceScan, Card } from './Icons.jsx';
+import { Check, Card, Trophy } from './Icons.jsx';
 
 function FloatChip({ icon: Icon, title, sub, className }) {
   return (
@@ -15,13 +15,15 @@ function FloatChip({ icon: Icon, title, sub, className }) {
   );
 }
 
+const ticker = ['Memberships', 'Online payments', 'Face check-in', 'Workout plans', 'Classes', 'PT sessions', 'Leads', 'Multi-branch', 'AI coach', 'Challenges'];
+
 export default function Hero() {
-  // Some browsers can't decode the H.264 ad; show the poster image instead of a black frame.
-  const [videoFailed, setVideoFailed] = useState(false);
   return (
     <>
-      <section className="relative overflow-hidden pt-12 pb-24 lg:pt-18">
-        <div className="pointer-events-none absolute -top-[20%] -right-[10%] size-[900px] rounded-full bg-[radial-gradient(circle,rgba(126,211,33,.18),transparent_60%)]" />
+      <section className="relative overflow-hidden pt-12 pb-20 lg:pt-18">
+        <div className="hero-grid pointer-events-none absolute inset-0" />
+        <div className="anim-blob pointer-events-none absolute -top-[20%] -right-[10%] size-[900px] rounded-full bg-[radial-gradient(circle,rgba(126,211,33,.18),transparent_60%)]" />
+        <div className="anim-blob pointer-events-none absolute -bottom-[30%] -left-[15%] size-[700px] rounded-full bg-[radial-gradient(circle,rgba(255,193,7,.08),transparent_60%)] [animation-delay:-7s]" />
         <Container className="relative grid items-center gap-12 lg:grid-cols-[1.1fr_.9fr]">
           <div>
             <span className="eyebrow">The all-in-one gym app</span>
@@ -43,19 +45,23 @@ export default function Hero() {
           </div>
 
           <div className="relative mx-auto w-full max-w-[320px] lg:max-w-[380px]">
-            <div className="aspect-[9/16] overflow-hidden rounded-[34px] border border-line bg-black shadow-[0_40px_120px_rgba(0,0,0,.6),0_0_0_8px_rgba(255,255,255,.03)]">
-              {videoFailed ? (
-                <img src="/assets/plan-story-9x16.png" alt="GymBro member app showing this week's training plan" className="size-full object-cover" />
-              ) : (
-                <video src="/assets/GymBro-Ad-9x16.mp4" poster="/assets/plan-story-9x16.png" autoPlay muted loop playsInline preload="metadata"
-                       aria-label="GymBro app walkthrough" className="size-full object-cover" onError={() => setVideoFailed(true)} />
-              )}
-            </div>
-            <FloatChip icon={FaceScan} title="Checked in" sub="Face match · 06:42" className="top-[12%] -left-[6%] lg:-left-[18%]" />
-            <FloatChip icon={Card} title="Membership renewed" sub="Paid online · UPI" className="bottom-[14%] -right-[6%] lg:-right-[16%]" />
+            <div className="anim-spin-slow pointer-events-none absolute top-[6%] left-1/2 -z-0 aspect-square w-[130%] -translate-x-1/2 rounded-full border border-dashed border-brand/20" />
+            <HeroPhone />
+            <FloatChip icon={Trophy} title="New personal record" sub="Bench press · 80 kg" className="anim-float top-[34%] -left-[6%] lg:-left-[30%]" />
+            <FloatChip icon={Card} title="Membership renewed" sub="Paid online · UPI" className="anim-float bottom-[12%] -right-[6%] lg:-right-[26%] [animation-delay:-3s]" />
           </div>
         </Container>
       </section>
+
+      <div className="overflow-hidden border-t border-line bg-bg py-4" aria-hidden="true">
+        <div className="anim-marquee flex w-max gap-10">
+          {[...ticker, ...ticker].map((t, i) => (
+            <span key={i} className="display flex items-center gap-10 text-2xl text-faint">
+              {t}<span className="size-2 rounded-full bg-brand" />
+            </span>
+          ))}
+        </div>
+      </div>
 
       <div className="border-y border-line bg-bg-2">
         <Container className="grid grid-cols-2 lg:grid-cols-4">
