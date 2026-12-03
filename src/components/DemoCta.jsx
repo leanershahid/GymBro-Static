@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CONTACT_EMAIL, memberSizes } from '../content.js';
+import { DEMO_WHATSAPP, memberSizes } from '../content.js';
 import { Container, Reveal, btnPrimary } from './ui.jsx';
 
 const field = 'h-13 w-full rounded-[14px] border bg-bg/80 px-4.5 text-base outline-none transition placeholder:text-faint focus:border-brand';
@@ -9,11 +9,11 @@ const required = [
   { name: 'phone', placeholder: 'Phone or WhatsApp', autoComplete: 'tel', type: 'tel' },
 ];
 
-// There's no backend: submitting opens the visitor's email app with the request filled in.
+// There's no backend: submitting opens WhatsApp (app or web) with the request typed out to DEMO_WHATSAPP.
 export default function DemoCta() {
   const [form, setForm] = useState({ name: '', gym: '', phone: '', members: '' });
   const [errors, setErrors] = useState({});
-  const [sent, setSent] = useState(false);
+  const [sent, setSent] = useState(null); // the WhatsApp link, once submitted
 
   const set = (k) => (e) => { setForm({ ...form, [k]: e.target.value }); setErrors({ ...errors, [k]: false }); };
 
@@ -25,9 +25,19 @@ export default function DemoCta() {
       e.currentTarget.querySelector(`[name="${Object.keys(missing)[0]}"]`)?.focus();
       return;
     }
-    const body = [`Name: ${form.name}`, `Gym: ${form.gym}`, `Phone: ${form.phone}`, `Members: ${form.members || 'Not given'}`].join('\n');
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`GymBro demo request: ${form.gym}`)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    const text = [
+      'Hi GymBro, I would like to book a demo.',
+      '',
+      `Name: ${form.name.trim()}`,
+      `Gym: ${form.gym.trim()}`,
+      `Phone: ${form.phone.trim()}`,
+      `Members: ${form.members || 'Not given'}`,
+    ].join('\n');
+    const url = `https://wa.me/${DEMO_WHATSAPP}?text=${encodeURIComponent(text)}`;
+    // New tab on desktop (WhatsApp Web, or the app via its prompt); if a popup blocker stops it, go there in this tab.
+    const tab = window.open(url, '_blank');
+    if (tab) tab.opener = null; else window.location.href = url;
+    setSent(url);
   };
 
   return (
@@ -44,7 +54,10 @@ export default function DemoCta() {
           {sent ? (
             <div role="status" className="p-6 text-center">
               <b className="mb-1.5 block text-[22px]">Thanks, we've got it! 💪</b>
-              <p className="text-sub">Your email app should have opened with your request. Send it and we'll be in touch shortly.</p>
+              <p className="text-sub">WhatsApp should have opened with your request. Tap send there and we'll be in touch shortly.</p>
+              <a href={sent} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block font-semibold text-brand underline underline-offset-4">
+                WhatsApp didn't open? Tap here
+              </a>
             </div>
           ) : (
             <form onSubmit={submit} noValidate className="grid gap-3">
