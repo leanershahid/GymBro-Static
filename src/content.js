@@ -1,8 +1,6 @@
 // All marketing copy lives here so it can be edited without touching layout.
 import { Card, Door, Calendar, Chart, Trophy, Cart, Heart, Building, Lock } from './components/Icons.jsx';
 
-// Where demo requests are sent: this WhatsApp number (country code + number, digits only).
-export const DEMO_WHATSAPP = '918281678102';
 
 export const navLinks = [
   { href: '#apps', label: 'Product' },

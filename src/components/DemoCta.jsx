@@ -1,5 +1,6 @@
-import { useState } from 'react';
-import { DEMO_WHATSAPP, memberSizes } from '../content.js';
+import { useEffect, useState } from 'react';
+import { memberSizes } from '../content.js';
+import { sendDemoRequest } from '../demoRequest.js';
 import { Container, Reveal, btnPrimary } from './ui.jsx';
 
 const field = 'h-13 w-full rounded-[14px] border bg-bg/80 px-4.5 text-base outline-none transition placeholder:text-faint focus:border-brand';
@@ -9,35 +10,42 @@ const required = [
   { name: 'phone', placeholder: 'Phone or WhatsApp', autoComplete: 'tel', type: 'tel' },
 ];
 
-// There's no backend: submitting opens WhatsApp (app or web) with the request typed out to DEMO_WHATSAPP.
+// The request is saved for the sales team in the background (see demoRequest.js); the visitor stays here.
 export default function DemoCta() {
-  const [form, setForm] = useState({ name: '', gym: '', phone: '', members: '' });
+  const [form, setForm] = useState({ name: '', gym: '', phone: '', members: '', website: '' });
   const [errors, setErrors] = useState({});
-  const [sent, setSent] = useState(null); // the WhatsApp link, once submitted
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | failed
+  const [error, setError] = useState('');
+  // The API may be waking up: after a few seconds, say so rather than look stuck.
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    if (status !== 'sending') { setSlow(false); return undefined; }
+    const t = setTimeout(() => setSlow(true), 6000);
+    return () => clearTimeout(t);
+  }, [status]);
 
   const set = (k) => (e) => { setForm({ ...form, [k]: e.target.value }); setErrors({ ...errors, [k]: false }); };
 
-  const submit = (e) => {
+  const submit = async (e) => {
     e.preventDefault();
+    if (status === 'sending') return;
     const missing = Object.fromEntries(required.filter((f) => !form[f.name].trim()).map((f) => [f.name, true]));
+    if (form.phone.trim() && form.phone.replace(/\D/g, '').length < 8) missing.phone = true;
     if (Object.keys(missing).length) {
       setErrors(missing);
       e.currentTarget.querySelector(`[name="${Object.keys(missing)[0]}"]`)?.focus();
       return;
     }
-    const text = [
-      'Hi GymBro, I would like to book a demo.',
-      '',
-      `Name: ${form.name.trim()}`,
-      `Gym: ${form.gym.trim()}`,
-      `Phone: ${form.phone.trim()}`,
-      `Members: ${form.members || 'Not given'}`,
-    ].join('\n');
-    const url = `https://wa.me/${DEMO_WHATSAPP}?text=${encodeURIComponent(text)}`;
-    // New tab on desktop (WhatsApp Web, or the app via its prompt); if a popup blocker stops it, go there in this tab.
-    const tab = window.open(url, '_blank');
-    if (tab) tab.opener = null; else window.location.href = url;
-    setSent(url);
+    // Bots fill the hidden "website" field; pretend it worked and send nothing.
+    if (form.website) { setStatus('sent'); return; }
+    setStatus('sending');
+    try {
+      await sendDemoRequest(form);
+      setStatus('sent');
+    } catch (err) {
+      setError(err.message);
+      setStatus('failed');
+    }
   };
 
   return (
@@ -51,28 +59,38 @@ export default function DemoCta() {
             <p className="text-lg text-sub">See GymBro running with your own plans and classes. A 20-minute walkthrough, no commitment.</p>
           </div>
 
-          {sent ? (
+          {status === 'sent' ? (
             <div role="status" className="p-6 text-center">
-              <b className="mb-1.5 block text-[22px]">Thanks, we've got it! 💪</b>
-              <p className="text-sub">WhatsApp should have opened with your request. Tap send there and we'll be in touch shortly.</p>
-              <a href={sent} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block font-semibold text-brand underline underline-offset-4">
-                WhatsApp didn't open? Tap here
-              </a>
+              <b className="mb-1.5 block text-[22px]">Thanks, {form.name.trim().split(' ')[0]}! 💪</b>
+              <p className="text-sub">Your demo request is in. We'll call or WhatsApp you on {form.phone.trim()} within one working day.</p>
             </div>
           ) : (
             <form onSubmit={submit} noValidate className="grid gap-3">
               {required.map((f) => (
                 <input key={f.name} {...f} aria-label={f.placeholder} required value={form[f.name]} onChange={set(f.name)}
-                  aria-invalid={errors[f.name] || undefined}
+                  aria-invalid={errors[f.name] || undefined} disabled={status === 'sending'}
                   className={`${field} text-white ${errors[f.name] ? 'border-err' : 'border-line'}`} />
               ))}
-              <select name="members" aria-label="Number of members" value={form.members} onChange={set('members')}
+              <select name="members" aria-label="Number of members" value={form.members} onChange={set('members')} disabled={status === 'sending'}
                 className={`${field} appearance-none border-line ${form.members ? 'text-white' : 'text-sub'}`}>
                 <option value="">How many members?</option>
                 {memberSizes.map((m) => <option key={m}>{m}</option>)}
               </select>
-              <button type="submit" className={`${btnPrimary} w-full`}>Request my demo</button>
-              <small className="text-center text-[13px] text-faint">We'll get back to you within one working day.</small>
+              {/* Honeypot: hidden from people, filled in by spam bots. */}
+              <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={form.website} onChange={set('website')}
+                className="absolute -left-[9999px] h-px w-px opacity-0" />
+              <button type="submit" disabled={status === 'sending'} className={`${btnPrimary} w-full disabled:cursor-wait disabled:opacity-70`}>
+                {status === 'sending' ? 'Sending…' : 'Request my demo'}
+              </button>
+              {status === 'failed' ? (
+                <small role="alert" className="text-center text-[13px] text-err">
+                  {error}
+                </small>
+              ) : status === 'sending' && slow ? (
+                <small role="status" className="text-center text-[13px] text-sub">Still sending, this can take up to a minute. Please keep this page open.</small>
+              ) : (
+                <small className="text-center text-[13px] text-faint">We'll get back to you within one working day.</small>
+              )}
             </form>
           )}
         </Reveal>
