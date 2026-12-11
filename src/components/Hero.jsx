@@ -1,7 +1,7 @@
 import { heroProof, stats } from '../content.js';
 import HeroPhone from './HeroPhone.jsx';
 import { Container, btnPrimary, btnGhost } from './ui.jsx';
-import { Check, Card, Trophy } from './Icons.jsx';
+import { Check, Card, Trophy, Arrow } from './Icons.jsx';
 
 function FloatChip({ icon: Icon, title, sub, className }) {
   return (
@@ -27,14 +27,14 @@ export default function Hero() {
         <Container className="relative grid items-center gap-12 lg:grid-cols-[1.1fr_.9fr]">
           <div>
             <span className="eyebrow">The all-in-one gym app</span>
-            <h1 className="display mb-6 text-[clamp(60px,9vw,120px)]">
+            <h1 className="display mb-6 text-[clamp(46px,7vw,92px)] leading-[.98]!">
               Run your gym.<br /><span className="grad-text">Train your members.</span>
             </h1>
-            <p className="mb-9 max-w-[560px] text-lg text-sub sm:text-[19px]">
+            <p className="mb-9 max-w-[540px] text-lg leading-relaxed text-sub sm:text-[19px]">
               Memberships, online payments, door check-in, classes and trainer plans in one app, plus a member app your clients will actually open every day.
             </p>
             <div className="mb-10 flex flex-wrap gap-3.5">
-              <a href="#demo" className={btnPrimary}>Book a free demo</a>
+              <a href="#demo" className={btnPrimary}>Book a free demo <Arrow className="size-4 transition group-hover:translate-x-0.5" /></a>
               <a href="#apps" className={btnGhost}>See what's inside</a>
             </div>
             <div className="flex flex-wrap gap-x-7 gap-y-3 text-sm text-faint">
@@ -56,7 +56,7 @@ export default function Hero() {
       <div className="overflow-hidden border-t border-line bg-bg py-4" aria-hidden="true">
         <div className="anim-marquee flex w-max gap-10">
           {[...ticker, ...ticker].map((t, i) => (
-            <span key={i} className="display flex items-center gap-10 text-2xl text-faint">
+            <span key={i} className="display flex items-center gap-10 text-xl text-faint">
               {t}<span className="size-2 rounded-full bg-brand" />
             </span>
           ))}
@@ -67,7 +67,7 @@ export default function Hero() {
         <Container className="grid grid-cols-2 lg:grid-cols-4">
           {stats.map((s, i) => (
             <div key={s.value} className={`px-4 py-6 sm:px-6 sm:py-8 border-line ${i % 2 === 0 ? 'border-r' : ''} ${i < 2 ? 'border-b lg:border-b-0' : ''} ${i === 1 ? 'lg:border-r' : ''}`}>
-              <div className="display grad-text text-[38px] sm:text-5xl">{s.value}</div>
+              <div className="display grad-text mb-1 text-[34px] sm:text-[44px]">{s.value}</div>
               <p className="text-[15px] text-sub">{s.label}</p>
             </div>
           ))}

@@ -12,25 +12,31 @@
   --color-gold: #FFC107;
   --color-err: #EF4444;
 
-  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
 }
 
 @layer base {
   html { scroll-behavior: smooth; }
   body {
     @apply bg-bg text-white font-sans antialiased overflow-x-hidden;
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
   }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: rgba(126,211,33,.35); color: #fff; }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 3px; border-radius: 8px; }
   section[id], div[id] { scroll-margin-top: 72px; }
 }
 
 @utility display {
   font-family: var(--font-display);
-  font-weight: 900;
-  font-style: italic;
-  text-transform: uppercase;
-  line-height: 0.92;
-  letter-spacing: -0.5px;
+  font-weight: 800;
+  font-variation-settings: "opsz" 96;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
 }
 
 @utility grad-text {
@@ -46,17 +52,44 @@
 }
 
 @utility eyebrow {
-  display: inline-block;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-brand);
-  margin-bottom: 14px;
+  padding: 6px 12px 6px 10px;
+  border: 1px solid rgba(126,211,33,.25);
+  background: rgba(126,211,33,.07);
+  border-radius: 999px;
+  margin-bottom: 20px;
+  &::before { content: ""; width: 6px; height: 6px; border-radius: 999px; background: var(--color-brand); box-shadow: 0 0 10px var(--color-brand); }
+}
+
+/* Card with a soft lime glow that follows hover. */
+@utility card {
+  position: relative;
+  border-radius: 24px;
+  border: 1px solid var(--color-line);
+  background: linear-gradient(180deg, rgba(255,255,255,.025), transparent 40%), var(--color-panel);
+  transition: translate .25s ease, border-color .25s ease, box-shadow .25s ease;
+  &:hover { border-color: rgba(126,211,33,.35); box-shadow: 0 20px 60px -20px rgba(126,211,33,.18); translate: 0 -3px; }
+}
+
+@utility icon-tile {
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: var(--color-brand);
+  background: linear-gradient(135deg, rgba(126,211,33,.18), rgba(255,193,7,.06));
+  border: 1px solid rgba(126,211,33,.25);
 }
 
 /* Scroll-in animation driven by the Reveal component. */
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease, translate .25s ease, border-color .25s ease, box-shadow .25s ease; }
 .reveal.in { opacity: 1; transform: none; }
 
 /* Hero background grid, faded out towards the edges. */
@@ -103,3 +136,6 @@
 }
 
 details summary::-webkit-details-marker { display: none; }
+details[open] { background: var(--color-panel); }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

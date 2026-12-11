@@ -3,7 +3,7 @@ import { memberSizes } from '../content.js';
 import { sendDemoRequest } from '../demoRequest.js';
 import { Container, Reveal, btnPrimary } from './ui.jsx';
 
-const field = 'h-13 w-full rounded-[14px] border bg-bg/80 px-4.5 text-base outline-none transition placeholder:text-faint focus:border-brand';
+const field = 'h-12 w-full rounded-[14px] border bg-bg/80 px-4.5 text-[15px] outline-none transition placeholder:text-faint focus:border-brand focus:ring-4 focus:ring-brand/15';
 const required = [
   { name: 'name', placeholder: 'Your name', autoComplete: 'name', type: 'text' },
   { name: 'gym', placeholder: 'Gym name', autoComplete: 'organization', type: 'text' },
@@ -55,13 +55,13 @@ export default function DemoCta() {
           bg-[radial-gradient(circle_at_85%_20%,rgba(255,193,7,.18),transparent_45%),radial-gradient(circle_at_10%_90%,rgba(126,211,33,.25),transparent_50%)] bg-panel">
           <div>
             <span className="eyebrow">Book a demo</span>
-            <h2 className="display mb-3.5 text-[clamp(42px,6vw,72px)]">Ready to <span className="grad-text">level up</span> your gym?</h2>
+            <h2 className="display mb-4 text-[clamp(34px,5vw,58px)]">Ready to <span className="grad-text">level up</span> your gym?</h2>
             <p className="text-lg text-sub">See GymBro running with your own plans and classes. A 20-minute walkthrough, no commitment.</p>
           </div>
 
           {status === 'sent' ? (
             <div role="status" className="p-6 text-center">
-              <b className="mb-1.5 block text-[22px]">Thanks, {form.name.trim().split(' ')[0]}! 💪</b>
+              <b className="display mb-1.5 block text-[26px]">Thanks, {form.name.trim().split(' ')[0]}! 💪</b>
               <p className="text-sub">Your demo request is in. We'll call or WhatsApp you on {form.phone.trim()} within one working day.</p>
             </div>
           ) : (
