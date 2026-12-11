@@ -6,6 +6,17 @@
   <title>GymBro — Run your gym. Train your members.</title>
   <meta name="description" content="GymBro is the all-in-one gym app: memberships and online payments, face and door check-in, class booking, trainer plans, workout logging and a member app your clients will actually open." />
   <meta name="theme-color" content="#0A0F0A" />
+  <script>
+    // Apply the saved (or system) theme before first paint to avoid a flash.
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.dataset.theme = t;
+        document.querySelector('meta[name="theme-color"]').content = t === 'light' ? '#F7F9F4' : '#0A0F0A';
+      } catch (e) {}
+    })();
+  </script>
   <meta property="og:title" content="GymBro — Run your gym. Train your members." />
   <meta property="og:description" content="Memberships, payments, check-in, classes, trainer plans and a member app — in one place." />
   <meta property="og:image" content="/assets/plan-feed-4x5.png" />

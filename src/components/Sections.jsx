@@ -36,7 +36,7 @@ export function Showcase() {
             <div className={`relative ${i % 2 ? 'lg:order-2' : ''}`}>
               <div className="pointer-events-none absolute -inset-6 rounded-[40px] bg-[radial-gradient(circle_at_50%_40%,rgba(126,211,33,.16),transparent_65%)]" />
               <img src={s.img} alt={s.alt} loading="lazy" width="1080" height="1350"
-                className="relative w-full max-w-[500px] rounded-[28px] border border-line shadow-[0_30px_90px_rgba(0,0,0,.55)]" />
+                className="relative w-full max-w-[500px] rounded-[28px] border border-line shadow-[0_30px_90px_var(--color-shadow)]" />
             </div>
             <div>
               <span className="eyebrow">{s.eyebrow}</span>
@@ -83,8 +83,8 @@ export function Problems() {
                 <span className="grid size-7 shrink-0 place-items-center rounded-full bg-err/12 text-err"><Close className="size-3.5" /></span>
                 {p.pain}
               </p>
-              <p className="flex items-start gap-3 px-7 py-5 text-[15px] leading-relaxed text-[#DDE3DD]">
-                <span className="grid size-7 shrink-0 place-items-center rounded-full bg-brand/15 text-brand"><Check className="size-3.5" /></span>
+              <p className="flex items-start gap-3 px-7 py-5 text-[15px] leading-relaxed text-fg/85">
+                <span className="grid size-7 shrink-0 place-items-center rounded-full bg-brand/15 text-brand-ink"><Check className="size-3.5" /></span>
                 <span className="pt-0.5">{p.fix}</span>
               </p>
             </Reveal>
@@ -103,7 +103,7 @@ export function Segments() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {segments.map((s, i) => (
             <Reveal key={s.title} className="card group p-7">
-              <span className="mb-8 block font-mono text-xs text-faint transition group-hover:text-brand">/0{i + 1}</span>
+              <span className="mb-8 block font-mono text-xs text-faint transition group-hover:text-brand-ink">/0{i + 1}</span>
               <h4 className="display mb-2 text-[22px]">{s.title}</h4>
               <p className="text-[15px] leading-relaxed text-sub">{s.text}</p>
             </Reveal>
@@ -128,9 +128,9 @@ export function Modules() {
             {modules.map((m, i) => (
               <button key={m.group} role="tab" aria-selected={tab === i} aria-controls="module-panel" onClick={() => setTab(i)}
                 className={`flex shrink-0 items-center gap-2 rounded-full border px-4 py-2.5 text-[14px] font-medium transition ${tab === i
-                  ? 'border-brand/50 bg-brand/12 text-white' : 'border-line text-sub hover:border-brand/30 hover:text-white'}`}>
+                  ? 'border-brand/50 bg-brand/12 text-fg' : 'border-line text-sub hover:border-brand/30 hover:text-fg'}`}>
                 <m.icon className="size-4" />{m.group}
-                <span className={`rounded-full px-1.5 font-mono text-[11px] ${tab === i ? 'bg-brand text-black' : 'bg-white/5 text-faint'}`}>{m.items.length}</span>
+                <span className={`rounded-full px-1.5 font-mono text-[11px] ${tab === i ? 'bg-brand text-black' : 'bg-fg/5 text-faint'}`}>{m.items.length}</span>
               </button>
             ))}
           </div>
@@ -230,7 +230,7 @@ export function Faq() {
             <details key={f.q} className="group rounded-2xl border border-line transition-colors open:border-brand/30 hover:border-brand/25">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 px-5 py-4.5 text-[16px] font-semibold sm:px-6 sm:text-[17px]">
                 {f.q}
-                <span className="grid size-8 shrink-0 place-items-center rounded-full border border-line text-brand transition group-open:rotate-45 group-open:border-brand/40 group-open:bg-brand/10">
+                <span className="grid size-8 shrink-0 place-items-center rounded-full border border-line text-brand-ink transition group-open:rotate-45 group-open:border-brand/40 group-open:bg-brand/10">
                   <Plus className="size-4" />
                 </span>
               </summary>

@@ -5,8 +5,8 @@ import { Check, Card, Trophy, Arrow } from './Icons.jsx';
 
 function FloatChip({ icon: Icon, title, sub, className }) {
   return (
-    <div className={`absolute flex items-center gap-3 whitespace-nowrap rounded-2xl border border-line bg-panel/90 px-3 py-2.5 text-xs shadow-[0_20px_50px_rgba(0,0,0,.5)] backdrop-blur sm:px-4 sm:py-3 sm:text-sm ${className}`}>
-      <span className="grid size-9 place-items-center rounded-xl bg-brand/15 text-brand"><Icon className="size-5" /></span>
+    <div className={`absolute flex items-center gap-3 whitespace-nowrap rounded-2xl border border-line bg-panel/90 px-3 py-2.5 text-xs shadow-[0_20px_50px_var(--color-shadow)] backdrop-blur sm:px-4 sm:py-3 sm:text-sm ${className}`}>
+      <span className="grid size-9 place-items-center rounded-xl bg-brand/15 text-brand-ink"><Icon className="size-5" /></span>
       <div>
         <b className="block text-[13px] sm:text-[15px]">{title}</b>
         <small className="text-sub">{sub}</small>
@@ -39,14 +39,14 @@ export default function Hero() {
             </div>
             <div className="flex flex-wrap gap-x-7 gap-y-3 text-sm text-faint">
               {heroProof.map((p) => (
-                <span key={p} className="flex items-center gap-2"><Check className="size-4.5 text-brand" />{p}</span>
+                <span key={p} className="flex items-center gap-2"><Check className="size-4.5 text-brand-ink" />{p}</span>
               ))}
             </div>
           </div>
 
           <div className="relative mx-auto w-full max-w-[320px] lg:max-w-[380px]">
             <div className="anim-spin-slow pointer-events-none absolute top-[6%] left-1/2 -z-0 aspect-square w-[130%] -translate-x-1/2 rounded-full border border-dashed border-brand/20" />
-            <HeroPhone />
+            <div className="theme-dark relative"><HeroPhone /></div>
             <FloatChip icon={Trophy} title="New personal record" sub="Bench press · 80 kg" className="anim-float top-[34%] -left-[6%] lg:-left-[30%]" />
             <FloatChip icon={Card} title="Membership renewed" sub="Paid online · UPI" className="anim-float bottom-[12%] -right-[6%] lg:-right-[26%] [animation-delay:-3s]" />
           </div>

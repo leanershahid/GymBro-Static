@@ -35,15 +35,15 @@ export default function App() {
             <div>
               <h4 className="mb-4 font-mono text-xs tracking-[.08em] text-faint uppercase">Product</h4>
               <ul className="grid gap-2.5">
-                {navLinks.map((l) => <li key={l.href}><a href={l.href} className="text-sub transition hover:text-white">{l.label}</a></li>)}
+                {navLinks.map((l) => <li key={l.href}><a href={l.href} className="text-sub transition hover:text-fg">{l.label}</a></li>)}
               </ul>
             </div>
             <div>
               <h4 className="mb-4 font-mono text-xs tracking-[.08em] text-faint uppercase">Get started</h4>
               <ul className="grid gap-2.5">
-                <li><a href="#demo" className="text-sub transition hover:text-white">Book a demo</a></li>
-                <li><a href="#demo" className="text-sub transition hover:text-white">Contact sales</a></li>
-                <li><a href="#faq" className="text-sub transition hover:text-white">Help & FAQ</a></li>
+                <li><a href="#demo" className="text-sub transition hover:text-fg">Book a demo</a></li>
+                <li><a href="#demo" className="text-sub transition hover:text-fg">Contact sales</a></li>
+                <li><a href="#faq" className="text-sub transition hover:text-fg">Help & FAQ</a></li>
               </ul>
             </div>
           </div>

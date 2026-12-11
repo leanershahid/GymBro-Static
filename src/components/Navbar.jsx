@@ -1,7 +1,28 @@
 import { useEffect, useState } from 'react';
 import { navLinks } from '../content.js';
 import { Container, btnPrimary } from './ui.jsx';
-import { Menu, Close } from './Icons.jsx';
+import { Menu, Close, Sun, Moon } from './Icons.jsx';
+
+/** Light/dark switch. index.html sets the starting theme; this keeps it in sync and saves the choice. */
+function useTheme() {
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'dark');
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#F7F9F4' : '#0A0F0A');
+  }, [theme]);
+  return [theme, setTheme];
+}
+
+function ThemeToggle({ theme, setTheme, className = '' }) {
+  const next = theme === 'light' ? 'dark' : 'light';
+  return (
+    <button type="button" onClick={() => { localStorage.setItem('theme', next); setTheme(next); }}
+      aria-label={`Switch to ${next} mode`} title={`Switch to ${next} mode`}
+      className={`grid size-10 place-items-center rounded-full border border-line bg-fg/[.03] text-sub transition hover:border-brand/50 hover:text-fg ${className}`}>
+      {theme === 'light' ? <Moon className="size-[18px]" /> : <Sun className="size-[18px]" />}
+    </button>
+  );
+}
 
 export function Logo({ size = 30 }) {
   return (
@@ -16,6 +37,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState('');
+  const [theme, setTheme] = useTheme();
 
   // Highlight the nav link for the section currently on screen.
   useEffect(() => {
@@ -41,18 +63,22 @@ export default function Navbar() {
         <Logo />
 
         <nav className="hidden items-center gap-1 lg:flex">
-          <div className="mr-3 flex items-center gap-1 rounded-full border border-line bg-white/[.02] p-1">
+          <div className="mr-3 flex items-center gap-1 rounded-full border border-line bg-fg/[.02] p-1">
             {navLinks.map((l) => (
               <a key={l.href} href={l.href} aria-current={active === l.href ? 'true' : undefined}
-                className={`rounded-full px-3.5 py-1.5 text-[14px] font-medium transition ${active === l.href ? 'bg-brand/12 text-white' : 'text-sub hover:text-white'}`}>{l.label}</a>
+                className={`rounded-full px-3.5 py-1.5 text-[14px] font-medium transition ${active === l.href ? 'bg-brand/12 text-fg' : 'text-sub hover:text-fg'}`}>{l.label}</a>
             ))}
           </div>
+          <ThemeToggle theme={theme} setTheme={setTheme} className="mr-2" />
           <a href="#demo" className={`${btnPrimary} h-10! px-5! text-[14px]!`}>Book a demo</a>
         </nav>
 
-        <button className="p-2 lg:hidden" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>
-          {open ? <Close className="size-6" /> : <Menu className="size-6" />}
-        </button>
+        <div className="flex items-center gap-2 lg:hidden">
+          <ThemeToggle theme={theme} setTheme={setTheme} />
+          <button className="p-2" aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} onClick={() => setOpen(!open)}>
+            {open ? <Close className="size-6" /> : <Menu className="size-6" />}
+          </button>
+        </div>
       </Container>
 
       {open && (

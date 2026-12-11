@@ -11,23 +11,51 @@
   --color-brand: #7ED321;
   --color-gold: #FFC107;
   --color-err: #EF4444;
+  --color-fg: #FFFFFF;
+  --color-brand-ink: #7ED321;
+  --color-gold-ink: #FFC107;
+  --color-shadow: rgba(0,0,0,.5);
 
   --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --font-sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "Geist Mono", ui-monospace, monospace;
 }
 
+/* Light theme: same lime/gold brand, light surfaces, deeper lime for text so it stays readable. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-bg: #F7F9F4;
+  --color-bg-2: #EEF2E8;
+  --color-panel: #FFFFFF;
+  --color-line: #DCE3D5;
+  --color-sub: #4B554B;
+  --color-faint: #7C867C;
+  --color-fg: #0A0F0A;
+  --color-brand-ink: #4C8A0B;
+  --color-gold-ink: #C98A00;
+  --color-shadow: rgba(40,60,20,.14);
+}
+:root { color-scheme: dark; }
+
+/* Anything that always shows the app's own dark UI (the hero phone). */
+.theme-dark {
+  --color-bg: #0A0F0A; --color-bg-2: #111511; --color-panel: #151915; --color-line: #242B24;
+  --color-sub: #AAB2AA; --color-faint: #6B726B; --color-fg: #FFFFFF; --color-brand-ink: #7ED321; --color-gold-ink: #FFC107;
+  color: var(--color-fg);
+}
+
 @layer base {
   html { scroll-behavior: smooth; }
   body {
-    @apply bg-bg text-white font-sans antialiased overflow-x-hidden;
+    @apply bg-bg text-fg font-sans antialiased overflow-x-hidden;
+    transition: background-color .3s ease, color .3s ease;
     font-feature-settings: "ss01", "cv11";
     text-rendering: optimizeLegibility;
   }
   h1, h2, h3, h4 { text-wrap: balance; }
   p { text-wrap: pretty; }
-  ::selection { background: rgba(126,211,33,.35); color: #fff; }
-  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 3px; border-radius: 8px; }
+  ::selection { background: rgba(126,211,33,.35); color: var(--color-fg); }
+  :focus-visible { outline: 2px solid var(--color-brand-ink); outline-offset: 3px; border-radius: 8px; }
   section[id], div[id] { scroll-margin-top: 72px; }
 }
 
@@ -40,7 +68,7 @@
 }
 
 @utility grad-text {
-  background-image: linear-gradient(90deg, var(--color-brand), var(--color-gold));
+  background-image: linear-gradient(90deg, var(--color-brand-ink), var(--color-gold-ink));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -60,7 +88,7 @@
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-brand);
+  color: var(--color-brand-ink);
   padding: 6px 12px 6px 10px;
   border: 1px solid rgba(126,211,33,.25);
   background: rgba(126,211,33,.07);
@@ -74,7 +102,7 @@
   position: relative;
   border-radius: 24px;
   border: 1px solid var(--color-line);
-  background: linear-gradient(180deg, rgba(255,255,255,.025), transparent 40%), var(--color-panel);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-fg) 2.5%, transparent), transparent 40%), var(--color-panel);
   transition: translate .25s ease, border-color .25s ease, box-shadow .25s ease;
   &:hover { border-color: rgba(126,211,33,.35); box-shadow: 0 20px 60px -20px rgba(126,211,33,.18); translate: 0 -3px; }
 }
@@ -83,7 +111,7 @@
   display: grid;
   place-items: center;
   border-radius: 14px;
-  color: var(--color-brand);
+  color: var(--color-brand-ink);
   background: linear-gradient(135deg, rgba(126,211,33,.18), rgba(255,193,7,.06));
   border: 1px solid rgba(126,211,33,.25);
 }
@@ -94,8 +122,8 @@
 
 /* Hero background grid, faded out towards the edges. */
 .hero-grid {
-  background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
-                    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-image: linear-gradient(color-mix(in srgb, var(--color-fg) 4%, transparent) 1px, transparent 1px),
+                    linear-gradient(90deg, color-mix(in srgb, var(--color-fg) 4%, transparent) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse at 60% 40%, #000 20%, transparent 70%);
 }

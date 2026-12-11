@@ -23,7 +23,7 @@ export function Container({ className = '', children }) {
 
 const btnBase = 'group inline-flex items-center justify-center gap-2 h-12 px-6 rounded-full font-semibold text-[15px] tracking-[-0.01em] transition duration-200 cursor-pointer active:scale-[.98]';
 export const btnPrimary = `${btnBase} bg-grad text-black shadow-[0_8px_30px_rgba(126,211,33,.25),inset_0_1px_0_rgba(255,255,255,.4)] hover:-translate-y-0.5 hover:shadow-[0_14px_40px_rgba(126,211,33,.4),inset_0_1px_0_rgba(255,255,255,.4)]`;
-export const btnGhost = `${btnBase} border border-line bg-white/[.03] text-white hover:border-brand/60 hover:bg-brand/[.06]`;
+export const btnGhost = `${btnBase} border border-line bg-fg/[.03] text-fg hover:border-brand/60 hover:bg-brand/[.06]`;
 
 export function SectionHead({ eyebrow, title, accent, lead, center = false, className = '' }) {
   return (
@@ -41,8 +41,8 @@ export function Ticks({ items, className = '' }) {
   return (
     <ul className={`grid gap-2.5 ${className}`}>
       {items.map((t) => (
-        <li key={t} className="flex gap-3 text-[15px] leading-snug text-[#DDE3DD]">
-          <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-brand/15 text-brand">
+        <li key={t} className="flex gap-3 text-[15px] leading-snug text-fg/85">
+          <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-brand/15 text-brand-ink">
             <Check className="size-3" />
           </span>
           {t}

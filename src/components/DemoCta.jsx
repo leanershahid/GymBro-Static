@@ -69,10 +69,10 @@ export default function DemoCta() {
               {required.map((f) => (
                 <input key={f.name} {...f} aria-label={f.placeholder} required value={form[f.name]} onChange={set(f.name)}
                   aria-invalid={errors[f.name] || undefined} disabled={status === 'sending'}
-                  className={`${field} text-white ${errors[f.name] ? 'border-err' : 'border-line'}`} />
+                  className={`${field} text-fg ${errors[f.name] ? 'border-err' : 'border-line'}`} />
               ))}
               <select name="members" aria-label="Number of members" value={form.members} onChange={set('members')} disabled={status === 'sending'}
-                className={`${field} appearance-none border-line ${form.members ? 'text-white' : 'text-sub'}`}>
+                className={`${field} appearance-none border-line ${form.members ? 'text-fg' : 'text-sub'}`}>
                 <option value="">How many members?</option>
                 {memberSizes.map((m) => <option key={m}>{m}</option>)}
               </select>
