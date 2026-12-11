@@ -67,12 +67,9 @@
   letter-spacing: -0.035em;
 }
 
+/* Accent words in headings: one solid brand colour (no gradient text). */
 @utility grad-text {
-  background-image: linear-gradient(90deg, var(--color-brand-ink), var(--color-gold-ink));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  padding-right: 0.08em;
+  color: var(--color-brand-ink);
 }
 
 @utility bg-grad {
